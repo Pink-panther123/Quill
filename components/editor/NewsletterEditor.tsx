@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { TitleInput } from "./TitleInput";
 import { BodyTextarea } from "./BodyTextarea";
 import { SuggestSubjectsButton } from "./SuggestSubjectsButton";
 import { ImproveToolbar } from "./ImproveToolbar";
-import styles from "./NewsletterEditor.module.css";
 
 type Selection = {
   start: number;
@@ -18,6 +18,7 @@ export function NewsletterEditor() {
   const [body, setBody] = useState("");
   const [selection, setSelection] = useState<Selection | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   function handleSelectionChange() {
     const el = textareaRef.current;
@@ -51,11 +52,16 @@ export function NewsletterEditor() {
   }
 
   return (
-    <div className={styles.editor}>
+    <motion.div
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay: 0.24, ease: "easeOut" }}
+      className="flex min-w-0 flex-1 flex-col gap-4 rounded-xl2 border border-border bg-surface p-6 shadow-card"
+    >
       <TitleInput value={title} onChange={setTitle} />
       <SuggestSubjectsButton newsletterBody={body} onSelect={setTitle} />
 
-      <div className={styles.bodySection}>
+      <div className="flex flex-col gap-2">
         <ImproveToolbar
           selectedText={selection?.text ?? null}
           onApply={handleApplyRewrite}
@@ -67,6 +73,6 @@ export function NewsletterEditor() {
           onSelectionChange={handleSelectionChange}
         />
       </div>
-    </div>
+    </motion.div>
   );
 }

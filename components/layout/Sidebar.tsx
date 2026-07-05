@@ -1,12 +1,9 @@
 import { DraftsList } from "./DraftsList";
-import { SubscriberWidget } from "./SubscriberWidget";
 import { CostSidebarPanel } from "@/components/cost/CostSidebarPanel";
-import styles from "./Sidebar.module.css";
 
 export function Sidebar() {
   return (
-    <aside className={styles.sidebar}>
-      <SubscriberWidget />
+    <aside className="flex w-full flex-shrink-0 flex-col gap-4 lg:w-80">
       <DraftsList />
       <CostSidebarPanel />
     </aside>

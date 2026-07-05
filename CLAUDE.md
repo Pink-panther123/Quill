@@ -17,11 +17,22 @@ what would change.
 ## Tech stack
 
 - Next.js 14, App Router, TypeScript, functional components only.
-- Styling: CSS Modules per component + one `app/globals.css` holding shared
-  CSS custom properties (color tokens, spacing scale, font stack, radii,
-  shadows). No CSS framework, no component library.
+- Styling: **Tailwind CSS** (utility classes directly in components), with a
+  custom color/shadow/radius palette defined in `tailwind.config.ts`
+  (`ink`, `accent`, `success`/`warning`/`danger`, `card`/`card-hover`
+  shadows, `xl2` radius). `app/globals.css` holds only the Tailwind
+  directives + a small `@layer base` for font defaults and focus rings — no
+  other project-specific CSS files exist. This supersedes an earlier
+  CSS-Modules-only version of this project; Tailwind was adopted at the
+  user's explicit request for a more polished, animated dashboard look.
+- **Framer Motion** for animation: entrance fades/slides on cards and panels,
+  hover lift on cards/buttons (all gated behind `useReducedMotion()` so
+  `prefers-reduced-motion` is respected), and the animated cost progress bar.
+- **Recharts** for the subscriber-growth sparkline in `StatCard`/`SubscriberChart`
+  (mock data only, same spirit as `DraftsList`).
 - Fonts: `Source Serif 4` (display/headings) + `Inter` (body/UI), loaded via
-  `next/font/google` in `app/layout.tsx`.
+  `next/font/google` in `app/layout.tsx`, exposed to Tailwind via
+  `fontFamily.display` / `fontFamily.body` in `tailwind.config.ts`.
 - Two React Contexts, no external state library: `CostProvider` and
   `AiAvailabilityProvider`.
 
@@ -85,18 +96,21 @@ the route handler to Sonnet — not a blanket upgrade.
 ## Coding conventions
 
 - Functional components only. No class components.
-- CSS Modules per component; shared tokens only in `app/globals.css` — don't
-  hardcode raw hex values in component CSS.
+- Tailwind utility classes directly in JSX; reuse the palette defined in
+  `tailwind.config.ts` (`ink`, `accent`, `success`/`warning`/`danger`, etc.)
+  instead of hardcoding raw hex/rgb values in a component.
 - Keep components single-purpose (mirrors the existing split between
   `SuggestSubjectsButton`/`SubjectSuggestionsList` and
-  `ImproveToolbar`/`ImproveOptionsPopover`). If a component starts doing more
-  than one job, split it.
+  `ImproveToolbar`/`ImproveOptionsPopover`, and `StatCard`/`SubscriberChart`).
+  If a component starts doing more than one job, split it.
 - Both AI-triggering components share `lib/useAiStream.ts` (fetch + SSE
   parsing + cost reporting) and `lib/useAiGateStatus.ts` (disabled/tooltip
   logic) — don't duplicate that logic in a new component; extend the shared
   hooks instead.
+- Any new animation should use Framer Motion and gate itself behind
+  `useReducedMotion()`, consistent with every existing animated component.
 - **Do not refactor existing components — add new ones only**, when
   extending this project with further features. The dashboard chrome
-  (`TopNav`, `Sidebar`, `DraftsList`, `SubscriberWidget`) is static/mock data
-  by design; don't wire it to a real backend without discussing scope first.
-- No component library or CSS framework.
+  (`TopNav`, `Sidebar`, `DraftsList`, `StatsRow`/`StatCard`/`SubscriberChart`)
+  is static/mock data by design; don't wire it to a real backend without
+  discussing scope first.

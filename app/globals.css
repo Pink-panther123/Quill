@@ -1,99 +1,23 @@
-:root {
-  /* Editorial palette: warm paper + ink, with a distinct violet "AI" accent
-     so assistant features read as a clearly separate layer from the
-     editorial chrome around them. */
-  --paper: #faf8f4;
-  --surface: #ffffff;
-  --surface-sunken: #f2efe8;
-  --border: rgba(26, 22, 16, 0.1);
-  --border-strong: rgba(26, 22, 16, 0.18);
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-  --ink: #1a1610;
-  --ink-soft: #5c5648;
-  --ink-faint: #948d7c;
+@layer base {
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+  }
 
-  /* Editorial accent (links, primary editorial actions) */
-  --accent: #1a1610;
-  --accent-hover: #322c22;
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink;
+  }
 
-  /* AI accent -- reserved for anything AI-generated or AI-triggered so it
-     is always visually distinguishable from plain editorial UI. */
-  --ai: #6d4fc7;
-  --ai-hover: #5c3fb0;
-  --ai-soft: #efeafb;
-  --ai-border: rgba(109, 79, 199, 0.35);
-
-  --success: #2f6a4f;
-  --success-bg: #e6f2ec;
-  --warning: #b5772e;
-  --warning-bg: #fbeedd;
-  --danger: #b3402f;
-  --danger-bg: #fbeae7;
-
-  --shadow-sm: 0 1px 2px rgba(26, 22, 16, 0.06);
-  --shadow-md: 0 4px 16px rgba(26, 22, 16, 0.08);
-  --shadow-lg: 0 12px 32px rgba(26, 22, 16, 0.12);
-
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-
-  /* 8px spacing rhythm */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-
-  --font-display: 'Source Serif 4', Georgia, serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-
-  --duration-fast: 150ms;
-  --duration-base: 220ms;
-
-  font: 15px/1.6 var(--font-body);
-  color-scheme: light;
-  color: var(--ink);
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent-500 ring-offset-2 ring-offset-paper;
+  }
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  color: var(--ink);
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font-family: var(--font-body);
-}
-
-/* Respect reduced-motion preference for any animated UI (progress bars,
-   streaming reveals, etc.) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
